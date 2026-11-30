@@ -47,7 +47,12 @@ python -m unittest discover -s tests -v
 python coleta.py
 python banco.py
 python relatorio.py
+streamlit run app.py
 ```
+
+## Painel
+
+O painel consulta diretamente o banco DuckDB versionado, sem utilizar dados fictícios. Para abrir no navegador sem instalação local, é possível publicar `app.py` no [Streamlit Community Cloud](https://share.streamlit.io/) selecionando este repositório e a branch `main`.
 
 ## Estrutura
 
@@ -58,8 +63,9 @@ coleta.py                                coleta e preservação do JSON original
 banco.py                                 tratamento, validação e carga DuckDB
 consultas.sql                            consultas e indicadores
 relatorio.py                             gráficos, evidências e relatório PDF
+app.py                                   painel Streamlit
 requirements.txt                         dependências
-tests/test_validacao.py                  testes automatizados
+tests/                                   testes de validação e do painel
 dados/originais/                         resposta original e metadados
 dados/                                   CSV tratado, qualidade e banco DuckDB
 dados/evidencias/                        resultados SQL, amostra e gráficos
@@ -106,4 +112,9 @@ O workflow usa permissão de leitura no repositório. Os artefatos de execução
 
 O planejamento técnico, o dicionário de dados, as regras de qualidade, os indicadores e o wireframe do dashboard estão em [docs/escopo-1/AE2-2/planejamento.md](docs/escopo-1/AE2-2/planejamento.md).
 
-O Streamlit permanece planejado. A implementação existente de coleta, validação e relatório da AE2 foi preservada.
+## RLF | Relatório final
+
+- [Relatório final](docs/escopo-1/RLF/relatorio_final.md)
+- [Devolutiva extensionista](docs/escopo-1/RLF/devolutiva.md)
+
+O painel Streamlit foi implementado com base no desenho da AE2-2.
